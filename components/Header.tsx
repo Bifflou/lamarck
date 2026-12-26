@@ -8,6 +8,7 @@ import { List, X } from "@phosphor-icons/react";
 import { LamarckLogo } from "./LamarckLogo";
 import { ThemeToggle } from "./ThemeToggle";
 import { contactLabel, nav } from "@/lib/content";
+import { estMaquette } from "@/lib/maquette";
 
 export function Header() {
   const pathname = usePathname();
@@ -107,7 +108,7 @@ export function Header() {
             transition={{ duration: 0.25 }}
             className="fixed inset-x-0 bottom-0 top-[var(--header-h)] on-print z-30 overflow-y-auto bg-print text-on-print lg:hidden"
           >
-            <nav aria-label="Navigation mobile" className="wrap flex min-h-full flex-col justify-between pb-10 pt-8">
+            <nav aria-label="Navigation mobile" className={`wrap flex min-h-full flex-col justify-between pb-10 ${estMaquette ? "pt-24" : "pt-8"}`}>
               <ul className="space-y-1">
                 {[{ href: "/", label: "Accueil" }, ...nav].map((item, i) => (
                   <motion.li
