@@ -4,4 +4,4 @@
 :HL["/lamarck/_next/static/media/ded494f396ddea9f-s.p.3j3x29wbycqkn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"contact","h":64,"c":"$Q2"}]]
-0:{"b":"rp5Pv-NTMyqS6q04KwqgM","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"MERxTEVeX5Ts4RC-vXdtV","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
