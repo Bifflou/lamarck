@@ -27,7 +27,7 @@ export const contact = {
   phone: "06 76 45 16 13",
   address: ["43-45 avenue Kléber", "75116 Paris"],
   linkedin: "https://www.linkedin.com/company/lamarck-group",
-  jobsWttj: "https://www.welcometothejungle.com/fr/companies/lamarck-group",
+  jobsIndeed: "https://fr.indeed.com/cmp/Lamarck-Group",
   jobsLinkedin: "https://www.linkedin.com/company/lamarck-group/jobs",
 };
 

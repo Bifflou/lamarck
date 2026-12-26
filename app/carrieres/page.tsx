@@ -22,10 +22,10 @@ export default function CarrieresPage() {
         placement="right-[-6%] top-[-14%] w-[56%]"
       >
         <div className="flex flex-wrap gap-3">
-          <a href={contact.jobsWttj} target="_blank" rel="noreferrer" className="btn btn-light gap-2">
+          <a href={contact.jobsIndeed} target="_blank" rel="noreferrer" className="btn btn-light gap-2">
             Voir les offres
             <ArrowUpRight size={16} aria-hidden />
-            <span className="sr-only">(Welcome to the Jungle, site externe)</span>
+            <span className="sr-only">(Indeed, site externe)</span>
           </a>
           <a href={spontaneous} className="btn btn-line">
             Candidature spontanée
@@ -94,11 +94,11 @@ export default function CarrieresPage() {
           <div className="lg:col-span-5">
             <h2 className="t-h2">Recrutement</h2>
             <p className="mt-6 max-w-[36ch] t-lead text-on-print-muted">
-              Les offres sont publiées sur Welcome to the Jungle et sur LinkedIn.
+              Les offres sont publiées sur Indeed et sur LinkedIn.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={contact.jobsWttj} target="_blank" rel="noreferrer" className="btn btn-light gap-2">
-                Welcome to the Jungle
+              <a href={contact.jobsIndeed} target="_blank" rel="noreferrer" className="btn btn-light gap-2">
+                Indeed
                 <ArrowUpRight size={16} aria-hidden />
                 <span className="sr-only">(site externe)</span>
               </a>
