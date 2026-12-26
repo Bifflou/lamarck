@@ -1,0 +1,22 @@
+// Construit la version statique pour GitHub Pages dans out/ : npm run build:pages
+import { execSync } from "node:child_process";
+import { mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+
+const base = "/lamarck";
+// Routes générées par un serveur, refusées par l'export : écartées le temps du build.
+const ecartes = ["robots.ts", "sitemap.ts", "opengraph-image.tsx"];
+mkdirSync(".hors-export", { recursive: true });
+for (const f of ecartes) renameSync(`app/${f}`, `.hors-export/${f}`);
+try {
+  execSync("npx next build", {
+    stdio: "inherit",
+    env: { ...process.env, NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_MAQUETTE_URL: `https://bifflou.github.io${base}` },
+  });
+} finally {
+  for (const f of ecartes) renameSync(`.hors-export/${f}`, `app/${f}`);
+  rmSync(".hors-export", { recursive: true });
+}
+// Sans ce fichier, GitHub Pages ignore le dossier _next.
+writeFileSync("out/.nojekyll", "");
+// Les planches d'origine ne sont pas servies : seules les tailles réduites le sont.
+for (const f of readdirSync("out/planches", { withFileTypes: true })) if (f.isFile()) rmSync(`out/planches/${f.name}`);

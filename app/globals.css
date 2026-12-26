@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Tokens Lamarck. Voir DESIGN.md à la racine du dossier.
+   --print : le bleu de Prusse des tirages. Identique en clair et en sombre.
+------------------------------------------------------------------- */
+:root {
+  --print: #0c2d6b;
+  --print-soft: #17408a;
+  --on-print: #f4f7fc;
+  --on-print-muted: #b9c8e4;
+  --on-print-line: rgb(244 247 252 / 0.22);
+
+  --paper: #f7f9fc;
+  --surface: #e9eef6;
+  --ink: #0b1b38;
+  --muted: #4a5670;
+  --line: #cfd8e6;
+  --accent: #16418e;
+  --danger: #b42318;
+
+  --gutter: clamp(1rem, 4vw, 2.75rem);
+  --section: clamp(5rem, 9.5vw, 9.5rem);
+  --header-h: 72px;
+  color-scheme: light;
+}
+
+/*
+  Thème sombre : suit le réglage du système, sauf si le visiteur a choisi
+  un thème avec le bouton de l'en-tête (attribut data-theme sur <html>).
+  Les deux blocs portent les mêmes valeurs.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #070f1f;
+    --surface: #0c1830;
+    --ink: #e8edf5;
+    --muted: #9ca8be;
+    --line: #1f2d49;
+    --accent: #8db0f0;
+    --danger: #f97066;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #070f1f;
+  --surface: #0c1830;
+  --ink: #e8edf5;
+  --muted: #9ca8be;
+  --line: #1f2d49;
+  --accent: #8db0f0;
+  --danger: #f97066;
+  color-scheme: dark;
+}
+
+/* Contenu propre à un thème (icône et libellé du bouton de thème) */
+.only-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark {
+    display: inline-flex;
+  }
+
+  :root:not([data-theme="light"]) .only-light {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .only-dark {
+  display: inline-flex;
+}
+
+:root[data-theme="dark"] .only-light {
+  display: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@theme inline {
+  --color-print: var(--print);
+  --color-print-soft: var(--print-soft);
+  --color-on-print: var(--on-print);
+  --color-on-print-muted: var(--on-print-muted);
+  --color-on-print-line: var(--on-print-line);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--print-soft);
+  color: var(--on-print);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.on-print :focus-visible,
+.on-print:focus-visible {
+  outline-color: var(--on-print);
+}
+
+/* ------------------------------------------------------------------
+   Typographie : trois échelles bien distinctes (affiche, titre, intertitre)
+------------------------------------------------------------------- */
+@utility t-poster {
+  font-size: clamp(2.6rem, 1.55rem + 3.55vw, 5rem);
+  line-height: 0.99;
+  letter-spacing: -0.042em;
+  font-weight: 500;
+}
+
+@utility t-h1 {
+  font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.038em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility t-h2 {
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility t-h3 {
+  font-size: clamp(1.3rem, 1.15rem + 0.55vw, 1.625rem);
+  line-height: 1.22;
+  letter-spacing: -0.016em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility t-lead {
+  font-size: clamp(1.175rem, 1.05rem + 0.5vw, 1.45rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+@utility t-small {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Légendes de planches et citations : la voix « livre » du site */
+@utility t-legende {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: var(--section);
+}
+
+/* ------------------------------------------------------------------
+   Tirage : une surface bleu de Prusse sur laquelle on pose une planche.
+   Le léger dégradé évoque l'exposition irrégulière d'un vrai cyanotype.
+------------------------------------------------------------------- */
+.print {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--on-print);
+  background:
+    radial-gradient(120% 90% at 78% 22%, rgb(38 88 170 / 0.5), transparent 62%),
+    radial-gradient(90% 80% at 8% 100%, rgb(5 20 54 / 0.55), transparent 70%), var(--print);
+}
+
+/* Le premier tirage de la page passe sous l'en-tête transparent */
+.sous-entete {
+  margin-top: calc(var(--header-h) * -1);
+}
+
+/*
+  Cadre d'une planche : elle s'estompe sous l'en-tête (le menu reste lisible)
+  et, avec .cadre-gauche, du côté du texte.
+*/
+.cadre {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent 2.5rem, #000 9rem);
+}
+
+@media (min-width: 48rem) {
+  .cadre-gauche {
+    left: 37%;
+    mask-image:
+      linear-gradient(180deg, transparent 2.5rem, #000 9rem), linear-gradient(90deg, transparent 3%, #000 32%);
+    mask-composite: intersect;
+  }
+}
+
+/* Planche en positif : trait bleu sur papier, comme la gravure d'origine */
+.positif {
+  background: var(--accent);
+  mask: var(--planche) center / contain no-repeat;
+}
+
+/* ------------------------------------------------------------------
+   Boutons et liens
+------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding-inline: 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.975rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-sm {
+  height: 2.625rem;
+  padding-inline: 1.2rem;
+}
+
+.btn-primary {
+  background: var(--print);
+  color: var(--on-print);
+}
+
+.btn-primary:hover {
+  background: var(--print-soft);
+}
+
+.btn-ghost {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn-light {
+  background: var(--on-print);
+  color: #0c2d6b;
+}
+
+.btn-light:hover {
+  background: #d5e1f6;
+}
+
+.btn-line {
+  border-color: rgb(244 247 252 / 0.45);
+  color: var(--on-print);
+}
+
+.btn-line:hover {
+  border-color: var(--on-print);
+}
+
+.link-u {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 0.2s ease;
+}
+
+.link-u:hover,
+.group:hover .link-u {
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------
+   Ouverture de l'accueil : la planche pousse depuis sa base, comme une
+   image qui se révèle dans le bain. Seule séquence automatique du site.
+------------------------------------------------------------------- */
+@property --pousse {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 150%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revele {
+    mask-image: radial-gradient(circle at 50% 86%, #000 calc(var(--pousse) - 26%), transparent var(--pousse));
+    animation: pousse 2.6s cubic-bezier(0.3, 0, 0.15, 1) both;
+  }
+
+  /* Le mouvement au survol reste discret : le spécimen tourne ou avance légèrement */
+  .specimen {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .group:hover .specimen,
+  .group:focus-visible .specimen {
+    transform: scale(1.04) rotate(1.2deg);
+  }
+}
+
+@keyframes pousse {
+  from {
+    --pousse: 4%;
+  }
+  to {
+    --pousse: 150%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Lecture longue (publications)
+------------------------------------------------------------------- */
+.prose-lamarck {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.72;
+}
+
+.prose-lamarck p + p {
+  margin-top: 1.25em;
+}
+
+.prose-lamarck h2 {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+  font-weight: 500;
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+}
