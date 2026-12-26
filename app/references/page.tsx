@@ -17,6 +17,7 @@ export default function ReferencesPage() {
         intro="Des missions menées auprès d'institutions financières, présentées de façon anonyme à la demande de nos clients."
         specimen="peignes"
         placement="right-[-5%] top-[-12%] w-[52%]"
+        cadrage="18%"
       />
 
       <section className="wrap section-y">

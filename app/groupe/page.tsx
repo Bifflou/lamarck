@@ -20,6 +20,7 @@ export default function GroupePage() {
         intro="Un groupe de conseil français et indépendant, dirigé par ses fondateurs."
         specimen="arborescence"
         placement="right-[-7%] top-[-4%] w-[58%]"
+        cadrage="100%"
       />
 
       {/* Le nom : l'histoire vraie derrière les planches du site */}
@@ -87,9 +88,10 @@ export default function GroupePage() {
         <Planche
           nom="meduses"
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="absolute -z-10 max-lg:right-[-30%] max-lg:top-[-10%] max-lg:w-[110%] max-lg:opacity-30 lg:right-[-3%] lg:top-[-8%] lg:w-[50%]"
+          style={{ "--y": "4%" } as React.CSSProperties}
+          className="-z-10 max-lg:planche-bandeau lg:planche-fondue lg:absolute lg:right-[-3%] lg:top-[-8%] lg:w-[50%]"
         />
-        <div className="wrap section-y lg:min-h-[44rem]">
+        <div className="wrap section-y max-lg:pt-8 lg:min-h-[44rem]">
           <h2 className="t-h1">Le Lab R&amp;D</h2>
           <p className="mt-7 max-w-[34ch] t-lead">
             Le Lab étudie la matérialité des risques climatiques au sein des risques des banques.

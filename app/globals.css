@@ -183,6 +183,7 @@ body {
   font-style: italic;
   font-size: 0.95rem;
   line-height: 1.4;
+  text-wrap: balance;
 }
 
 @utility wrap {
@@ -216,24 +217,64 @@ body {
 }
 
 /*
-  Cadre d'une planche : elle s'estompe sous l'en-tête (le menu reste lisible)
-  et, avec .cadre-gauche, du côté du texte.
+  Cadre d'une planche. Sur téléphone, il occupe sa propre place dans la page :
+  le texte vient dessous, jamais par-dessus. À partir de la tablette, il passe
+  derrière le texte et s'estompe sous l'en-tête et, avec .cadre-gauche, à gauche.
 */
 .cadre {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: -10;
   overflow: hidden;
-  mask-image: linear-gradient(180deg, transparent 2.5rem, #000 9rem);
+  mask-image: linear-gradient(180deg, transparent 3.25rem, #000 6.5rem);
+}
+
+/* Accueil sur téléphone : la planche suit le texte et remplit le bas de l'écran */
+.cadre-bas {
+  flex: 1 0 min(68vw, 22rem);
+  mask-image: linear-gradient(180deg, transparent, #000 2.5rem);
 }
 
 @media (min-width: 48rem) {
+  .cadre {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(180deg, transparent 2.5rem, #000 9rem);
+  }
+
   .cadre-gauche {
     left: 37%;
     mask-image:
       linear-gradient(180deg, transparent 2.5rem, #000 9rem), linear-gradient(90deg, transparent 3%, #000 32%);
     mask-composite: intersect;
   }
+}
+
+/* Spécimen isolé en tête de page, sur téléphone : entier, calé à droite. --r : largeur / hauteur */
+@utility specimen-tete {
+  --h: min(74vw, 44svh, 22rem);
+  position: static;
+  width: min(86vw, var(--h) * var(--r));
+  margin: 4.75rem -7vw 0 auto;
+  translate: none;
+}
+
+/* Planche entière en bandeau : elle va d'un bord à l'autre et s'estompe vers le texte */
+@utility planche-bandeau {
+  position: static;
+  display: block;
+  width: 100%;
+  height: min(100vw, 58svh, 34rem);
+  object-fit: cover;
+  object-position: 50% var(--y, 50%);
+  opacity: 1;
+  translate: none;
+  mask-image: linear-gradient(0deg, transparent, #000 28%);
+}
+
+/* Planche entière à côté du texte : ses bords ne se voient pas */
+@utility planche-fondue {
+  mask-image: linear-gradient(90deg, transparent, #000 26%), linear-gradient(0deg, transparent, #000 16%);
+  mask-composite: intersect;
 }
 
 /* Planche en positif : trait bleu sur papier, comme la gravure d'origine */
@@ -322,8 +363,10 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   Ouverture de l'accueil : la planche pousse depuis sa base, comme une
-   image qui se révèle dans le bain. Seule séquence automatique du site.
+   Mouvement. Une seule idée : l'image se révèle, comme un tirage dans son bain.
+   - à l'ouverture d'une page, la planche se révèle (longuement sur l'accueil) ;
+   - au défilement, les autres planches prennent leur place (images seulement).
+   Le texte courant ne bouge jamais.
 ------------------------------------------------------------------- */
 @property --pousse {
   syntax: "<percentage>";
@@ -333,8 +376,26 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .revele {
-    mask-image: radial-gradient(circle at 50% 86%, #000 calc(var(--pousse) - 26%), transparent var(--pousse));
-    animation: pousse 2.6s cubic-bezier(0.3, 0, 0.15, 1) both;
+    --foyer: 50% 40%;
+    mask-image: radial-gradient(circle at var(--foyer), #000 calc(var(--pousse) - 26%), transparent var(--pousse));
+    animation: pousse 2.2s cubic-bezier(0.3, 0, 0.15, 1) both;
+  }
+
+  @media (min-width: 48rem) {
+    .revele {
+      --foyer: 50% 86%;
+      animation-duration: 2.6s;
+    }
+  }
+
+  /* Pages internes : même révélation, plus courte, pour ne pas ralentir la navigation */
+  .revele-page {
+    --foyer: 78% 50%;
+    animation-duration: 1.3s;
+  }
+
+  .apparait {
+    animation: apparait 0.45s ease-out both;
   }
 
   /* Le mouvement au survol reste discret : le spécimen tourne ou avance légèrement */
@@ -342,9 +403,51 @@ body {
     transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .group:hover .specimen,
-  .group:focus-visible .specimen {
+  .group:focus-visible .specimen,
+  .group:active .specimen {
     transform: scale(1.04) rotate(1.2deg);
+  }
+
+  @media (hover: hover) {
+    .group:hover .specimen {
+      transform: scale(1.04) rotate(1.2deg);
+    }
+  }
+
+  /* Liés au défilement, sans JavaScript. Navigateur trop ancien : l'image est simplement en place. */
+  @supports (animation-timeline: view()) {
+    .positif {
+      animation: impregne linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .derive {
+      animation: derive linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes apparait {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes impregne {
+  from {
+    opacity: 0.15;
+    scale: 0.94;
+  }
+}
+
+@keyframes derive {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
   }
 }
 

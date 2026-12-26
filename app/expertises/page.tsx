@@ -23,20 +23,20 @@ export default function ExpertisesPage() {
       {/* Une double page par pôle : la planche entière à gauche, la table des matières à droite */}
       <div className="wrap section-y space-y-[calc(var(--section)*0.9)]">
         {poles.map((p) => (
-          <section key={p.slug} className="grid gap-9 lg:grid-cols-12 lg:gap-8">
+          <section key={p.slug} className="grid gap-9 md:grid-cols-12 md:gap-8">
             <Link
               href={`/expertises/${p.slug}`}
               tabIndex={-1}
               aria-hidden
-              className="print on-print group block aspect-[4/3] lg:col-span-5 lg:aspect-[4/5]"
+              className="print on-print group block aspect-[4/5] self-start md:col-span-5"
             >
               <Planche
                 nom={p.planche}
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="specimen absolute left-[-2%] top-[-2%] w-[104%]"
+                sizes="(min-width: 768px) 42vw, 100vw"
+                className="specimen derive absolute left-[-2%] top-[-2%] w-[104%]"
               />
             </Link>
-            <div className="lg:col-span-6 lg:col-start-7">
+            <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
               <h2 className="t-h2">
                 <Link href={`/expertises/${p.slug}`} className="hover:text-accent">
                   {p.name}

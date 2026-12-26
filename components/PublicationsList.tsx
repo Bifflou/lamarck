@@ -32,7 +32,7 @@ export function PublicationsList({ items }: { items: Publication[] }) {
       <p className="sr-only" aria-live="polite">
         {shown.length} publication{shown.length > 1 ? "s" : ""}
       </p>
-      <ul className="mt-12">
+      <ul key={active} className="apparait mt-12">
         {shown.map((p) => (
           <li key={p.slug} className="border-t border-line last:border-b">
             <Link

@@ -20,6 +20,7 @@ export default function CarrieresPage() {
         intro="Nous recrutons des consultants en finance de marché, risques, data et IA, et gestion de projet, à Paris, Lille, Nantes et Bordeaux."
         specimen="bivalves"
         placement="right-[-6%] top-[-14%] w-[56%]"
+        cadrage="22%"
       >
         <div className="flex flex-wrap gap-3">
           <a href={contact.jobsIndeed} target="_blank" rel="noreferrer" className="btn btn-light gap-2">

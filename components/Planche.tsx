@@ -8,12 +8,13 @@ type Props = {
   sizes?: string;
   /** Image visible dès l'ouverture de la page. */
   priority?: boolean;
+  style?: React.CSSProperties;
   /** Texte alternatif ; vide quand la planche est décorative. */
   alt?: string;
 };
 
 /** Planche en négatif (trait blanc) : à poser sur une surface .print. */
-export function Planche({ nom, className = "", sizes = "50vw", priority, alt = "" }: Props) {
+export function Planche({ nom, className = "", sizes = "50vw", priority, style, alt = "" }: Props) {
   const p = planches[nom];
   return (
     <Image
@@ -23,6 +24,7 @@ export function Planche({ nom, className = "", sizes = "50vw", priority, alt = "
       alt={alt}
       sizes={sizes}
       preload={priority}
+      style={{ "--r": (p.w / p.h).toFixed(3), ...style } as React.CSSProperties}
       className={`h-auto max-w-none select-none ${className}`}
     />
   );
